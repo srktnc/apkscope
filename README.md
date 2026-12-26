@@ -4,6 +4,28 @@
 
 Inspect compressed APK size, file groups and native libraries without unpacking the archive.
 
+## Package installation
+
+For a Java 17+ project, use the author-hosted Maven repository with Gradle Kotlin DSL.
+
+```kotlin
+repositories {
+    maven {
+        url = uri("https://srktnc.github.io/homebrew-packages/maven/")
+        content { includeGroup("io.github.srktnc") }
+    }
+}
+dependencies { implementation("io.github.srktnc:apkscope:0.1.0") }
+```
+
+With [Homebrew](https://github.com/srktnc/homebrew-packages#homebrew), review the [formula](https://github.com/srktnc/homebrew-packages/blob/main/Formula/apkscope.rb) before trusting it.
+
+```sh
+brew tap srktnc/packages
+brew trust --formula srktnc/packages/apkscope
+brew install srktnc/packages/apkscope
+```
+
 ## Inspect a build
 
 Use Java 17 or newer. Download `srktnc-apkscope.jar` and run
